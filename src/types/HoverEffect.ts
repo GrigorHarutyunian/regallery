@@ -16,6 +16,10 @@ export enum HoverEffect {
   FLASH = "flash",
   SHINE = "shine",
   CIRCLE = "circle",
+  IMAGE_SLIDE = "image-slide",
+  IMAGE_FADE = "image-fade",
+  IMAGE_OVERLAP = "image-overlap",
+  IMAGE_FLIP = "image-flip",
 }
 
 export const hoverEffectOptions = [
@@ -39,4 +43,8 @@ export const hoverEffectOptions = [
   { value: HoverEffect.FLASH, label: "Flash" },
   { value: HoverEffect.SHINE, label: "Shine" },
   { value: HoverEffect.CIRCLE, label: "Circle" },
+  { value: HoverEffect.IMAGE_SLIDE, label: "Image Slide" },
+  { value: HoverEffect.IMAGE_FADE, label: "Image Fade" },
+  { value: HoverEffect.IMAGE_OVERLAP, label: "Image Overlap" },
+  { value: HoverEffect.IMAGE_FLIP, label: "Image Flip" },
 ] as const;

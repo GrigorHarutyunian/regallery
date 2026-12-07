@@ -548,6 +548,26 @@ export const plansComparisonHoverEffects: IPlansComparisonTableFeatureDTO[] = [
     label: "Overlay Fullscreen Icon",
     values: [false, true, true, true],
   },
+  {
+    id: "image-slide",
+    label: "Image Slide",
+    values: [true, true, true, true],
+  },
+  {
+    id: "image-fade",
+    label: "Image Fade",
+    values: [false, true, true, true],
+  },
+  {
+    id: "image-overlap",
+    label: "Image Overlap",
+    values: [false, true, true, true],
+  },
+  {
+    id: "image-flip",
+    label: "Image Flip",
+    values: [false, true, true, true],
+  },
 ];
 
 export const plansComparisonAITools: IPlansComparisonTableFeatureDTO[] = [

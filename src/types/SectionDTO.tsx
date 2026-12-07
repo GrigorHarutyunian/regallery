@@ -22,6 +22,8 @@ export default interface SectionDTO {
     img?: any;
     imgSrcSet?: string;
     imgSizes?: string;
+    secondaryImg?: any;
+    secondaryImgSrcSet?: string;
     primaryButton?:
       | false
       | {

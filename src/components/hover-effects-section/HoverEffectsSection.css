@@ -475,6 +475,97 @@
   opacity: 1;
 }
 
+/* Second Image Hover Effects */
+.hover-effects-gallery__secondary-image {
+  position: absolute;
+  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Image Slide */
+.hover-effects-gallery__image-wrapper_image-slide
+  .hover-effects-gallery__primary-image {
+  transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hover-effects-gallery__image-wrapper_image-slide:hover
+  .hover-effects-gallery__primary-image {
+  transform: translateX(-100%);
+}
+
+.hover-effects-gallery__image-wrapper_image-slide
+  .hover-effects-gallery__secondary-image {
+  transform: translateX(100%);
+  transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hover-effects-gallery__image-wrapper_image-slide:hover
+  .hover-effects-gallery__secondary-image {
+  transform: translateX(0);
+}
+
+/* Image Fade */
+.hover-effects-gallery__image-wrapper_image-fade
+  .hover-effects-gallery__secondary-image {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.hover-effects-gallery__image-wrapper_image-fade:hover
+  .hover-effects-gallery__secondary-image {
+  opacity: 1;
+}
+
+/* Image Overlap */
+.hover-effects-gallery__image-wrapper_image-overlap
+  .hover-effects-gallery__secondary-image {
+  transform: translateY(100%);
+  opacity: 0;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.hover-effects-gallery__image-wrapper_image-overlap:hover
+  .hover-effects-gallery__secondary-image {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Image Flip */
+.hover-effects-gallery__image-wrapper_image-flip {
+  perspective: 1000px;
+}
+
+.hover-effects-gallery__image-wrapper_image-flip
+  .hover-effects-gallery__primary-image {
+  backface-visibility: hidden;
+  transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.hover-effects-gallery__image-wrapper_image-flip:hover
+  .hover-effects-gallery__primary-image {
+  transform: rotateY(180deg);
+}
+
+.hover-effects-gallery__image-wrapper_image-flip
+  .hover-effects-gallery__secondary-image {
+  backface-visibility: hidden;
+  transform: rotateY(-180deg);
+  transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.hover-effects-gallery__image-wrapper_image-flip:hover
+  .hover-effects-gallery__secondary-image {
+  transform: rotateY(0deg);
+}
+
 @-webkit-keyframes flash {
   0%,
   100% {

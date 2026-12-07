@@ -12,6 +12,13 @@ type HoverEffectConfig = NonNullable<
   SectionDTO["data"]["hoverEffects"]
 >[number];
 
+const imageSwapEffects: HoverEffect[] = [
+  HoverEffect.IMAGE_SLIDE,
+  HoverEffect.IMAGE_FADE,
+  HoverEffect.IMAGE_OVERLAP,
+  HoverEffect.IMAGE_FLIP,
+];
+
 const hiddenCaptionEffects: HoverEffect[] = [
   HoverEffect.OVERLAY_ZOOM_ICON,
   HoverEffect.OVERLAY_CART_ICON,
@@ -128,6 +135,9 @@ const HoverEffectsSection: React.FC<SectionDTO> = ({ data }) => {
 
   const renderImage = () => {
     if (!data.img) return null;
+    const isImageSwap =
+      imageSwapEffects.includes(selectedHoverEffect) &&
+      Boolean(data.secondaryImg);
 
     return (
       <div className="hover-effects-gallery">
@@ -135,6 +145,7 @@ const HoverEffectsSection: React.FC<SectionDTO> = ({ data }) => {
           className={`hover-effects-gallery__image-wrapper hover-effects-gallery__image-wrapper_${selectedHoverEffect}`}
         >
           <img
+            className="hover-effects-gallery__primary-image"
             src={data.img}
             srcSet={data.imgSrcSet}
             sizes={responsiveSizes}
@@ -142,6 +153,17 @@ const HoverEffectsSection: React.FC<SectionDTO> = ({ data }) => {
             loading="lazy"
             decoding="async"
           />
+          {isImageSwap && (
+            <img
+              className="hover-effects-gallery__secondary-image"
+              src={data.secondaryImg}
+              srcSet={data.secondaryImgSrcSet}
+              sizes={data.secondaryImgSrcSet ? responsiveSizes : undefined}
+              alt={`${data.alt} hover preview`}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
 
           {shouldShowCaption && (
             <div className={captionClassName}>

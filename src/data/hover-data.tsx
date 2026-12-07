@@ -5,6 +5,13 @@ import image1024 from "../assets/sections/hover-1024x588.webp";
 import image1280 from "../assets/sections/hover-1280x735.webp";
 import image1500 from "../assets/sections/hover-1500x862.webp";
 import image1880 from "../assets/sections/hover-1880x1080.webp";
+import nightImage480 from "../assets/sections/hover-night-480x276.webp";
+import nightImage640 from "../assets/sections/hover-night-640x368.webp";
+import nightImage768 from "../assets/sections/hover-night-768x441.webp";
+import nightImage1024 from "../assets/sections/hover-night-1024x588.webp";
+import nightImage1280 from "../assets/sections/hover-night-1280x735.webp";
+import nightImage1500 from "../assets/sections/hover-night-1500x862.webp";
+import nightImage1880 from "../assets/sections/hover-night-1880x1080.webp";
 import type SectionDTO from "../types/SectionDTO";
 
 const hoverData: SectionDTO["data"] = {
@@ -24,6 +31,8 @@ const hoverData: SectionDTO["data"] = {
   img: image1880,
   imgSrcSet: `${image480} 480w, ${image640} 640w, ${image768} 768w, ${image1024} 1024w, ${image1280} 1280w, ${image1500} 1500w, ${image1880} 1880w`,
   imgSizes: "(max-width: 768px) 100vw, 50vw",
+  secondaryImg: nightImage1880,
+  secondaryImgSrcSet: `${nightImage480} 480w, ${nightImage640} 640w, ${nightImage768} 768w, ${nightImage1024} 1024w, ${nightImage1280} 1280w, ${nightImage1500} 1500w, ${nightImage1880} 1880w`,
   alt: `Preview selectable image hover effects in Re Gallery`,
   hoverEffects: [
     {
@@ -166,6 +175,42 @@ const hoverData: SectionDTO["data"] = {
       previewTitle: "Gloss Sweep",
       previewText:
         "Add a sleek shine pass across the image with the title shown all the time.",
+      captionDisplay: "always",
+      captionPosition: "bottom",
+    },
+    {
+      value: "image-slide",
+      label: "Image Slide",
+      previewTitle: "Day to Night",
+      previewText:
+        "Slide the primary image out to reveal a second hover image (or play a video cover).",
+      captionDisplay: "always",
+      captionPosition: "bottom",
+    },
+    {
+      value: "image-fade",
+      label: "Image Fade",
+      previewTitle: "Smooth Cross-Fade",
+      previewText:
+        "Cross-fade seamlessly from the resting image to a secondary hover image.",
+      captionDisplay: "always",
+      captionPosition: "bottom",
+    },
+    {
+      value: "image-overlap",
+      label: "Image Overlap",
+      previewTitle: "Layered Reveal",
+      previewText:
+        "Slide the second image smoothly up over the stationary primary image on hover.",
+      captionDisplay: "always",
+      captionPosition: "bottom",
+    },
+    {
+      value: "image-flip",
+      label: "Image Flip",
+      previewTitle: "3D Card Flip",
+      previewText:
+        "Flip the card in 3D space to reveal the secondary image on the back face.",
       captionDisplay: "always",
       captionPosition: "bottom",
     },
