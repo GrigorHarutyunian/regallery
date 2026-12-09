@@ -62,6 +62,7 @@ export const footerData = {
     {
       title: "Support",
       links: [
+        { label: "Changelog", href: "./changelog/" },
         {
           label: "Support forum",
           href: "https://apps.shopify.com/re-gallery",

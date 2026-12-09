@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Changelog — Re Gallery for Shopify</title>
+    <meta
+      name="description"
+      content="Stay up to date with new features, improvements, and fixes across every release of the Re Gallery Shopify app."
+    />
+    <meta
+      property="og:title"
+      content="Changelog — Re Gallery for Shopify"
+    />
+    <meta
+      property="og:description"
+      content="Stay up to date with new features, improvements, and fixes across every release of the Re Gallery Shopify app."
+    />
+    <meta
+      property="og:image"
+      content="https://regallery.team/shop-app/assets/open_graph_logo-shopify.png"
+    />
+    <meta
+      property="og:url"
+      content="https://regallery.team/shop-app/changelog/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Re Gallery for Shopify" />
+    <link rel="icon" type="image/webp" href="../assets/logo.webp" />
+    <link rel="apple-touch-icon" href="../assets/logo.webp" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script defer>
+      tailwind = {
+        config: {
+          theme: {
+            extend: {
+              colors: {
+                canvas: "#0D0D14",
+                "canvas-card": "#13131F",
+                "canvas-border": "#1E1E2E",
+                violet: {
+                  DEFAULT: "rgb(var(--primary-rgb) / <alpha-value>)",
+                  soft: "var(--primary-soft)",
+                  dim: "var(--primary-dim)",
+                  glow: "var(--primary-glow)",
+                },
+                primary: {
+                  DEFAULT: "rgb(var(--primary-rgb) / <alpha-value>)",
+                  soft: "var(--primary-soft)",
+                  dim: "var(--primary-dim)",
+                  light: "var(--primary-light)",
+                },
+              },
+              fontFamily: {
+                sans: ['"Inter"', "system-ui", "sans-serif"],
+              },
+              borderRadius: {
+                lg: "var(--radius)",
+                xl: "var(--radius)",
+                "2xl": "var(--radius)",
+                "3xl": "var(--radius)",
+              },
+              maxWidth: {
+                "7xl": "var(--content-max)",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
+    />
+    <noscript
+      ><link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    /></noscript>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/changelog.css" />
+  </head>
+  <body class="changelog-shell">
+    <nav
+      class="sticky top-0 z-50 bg-canvas/80"
+      style="backdrop-filter: blur(16px)"
+    >
+      <div
+        class="max-w-7xl mx-auto px-5 flex items-center justify-between gap-3 h-16"
+      >
+        <a href="../" class="flex items-center gap-1.5 min-w-0 shrink">
+          <img
+            src="../assets/logo.webp"
+            alt="AI gallery app for Shopify with image SEO"
+            width="36"
+            height="36"
+            class="w-9 h-9 shrink-0"
+          />
+          <span class="font-bold text-white text-[15px] tracking-tight truncate"
+            >Re Gallery
+            <span class="nav-brand-tag text-white/70 font-normal">
+              for Shopify</span
+            ></span
+          >
+        </a>
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="https://apps.shopify.com/re-gallery"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shimmer-badge text-white text-[13.5px] font-semibold px-4 py-2 rounded-lg"
+            >Install for Free</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <main class="changelog-main">
+      <div class="changelog-container">
+        <header class="changelog-header">
+          <span class="changelog-header__badge">Changelog &amp; Releases</span>
+          <h1 class="changelog-header__title">What’s New in Re Gallery</h1>
+          <p class="changelog-header__description">
+            Stay up to date with new features, improvements, and fixes across
+            every release of the Re Gallery Shopify app.
+          </p>
+          <div class="changelog-header__meta">
+            <span id="changelog-latest" class="changelog-meta-pill"></span>
+            <span id="changelog-total" class="changelog-meta-pill"></span>
+          </div>
+        </header>
+
+        <div
+          class="changelog-controls"
+          role="region"
+          aria-label="Changelog filters"
+        >
+          <div class="changelog-search-box">
+            <input
+              id="changelog-search"
+              type="text"
+              class="changelog-search-input"
+              placeholder="Search changes (e.g. YouTube, Hover, Lightbox, Templates...)"
+            />
+            <button
+              id="changelog-search-clear"
+              type="button"
+              class="changelog-search-clear"
+              aria-label="Clear search"
+              hidden
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="changelog-filters">
+            <button
+              type="button"
+              class="changelog-filter-btn active"
+              data-type="all"
+            >
+              All Changes
+            </button>
+            <button
+              type="button"
+              class="changelog-filter-btn filter-added"
+              data-type="added"
+            >
+              Added
+            </button>
+            <button
+              type="button"
+              class="changelog-filter-btn filter-improved"
+              data-type="improved"
+            >
+              Improved
+            </button>
+            <button
+              type="button"
+              class="changelog-filter-btn filter-changed"
+              data-type="changed"
+            >
+              Changed
+            </button>
+            <button
+              type="button"
+              class="changelog-filter-btn filter-fixed"
+              data-type="fixed"
+            >
+              Fixed
+            </button>
+          </div>
+        </div>
+
+        <div id="changelog-content"></div>
+
+        <div class="changelog-cta">
+          <h2 class="changelog-cta__title">
+            Ready to build beautiful galleries?
+          </h2>
+          <p class="changelog-cta__description">
+            Install Re Gallery on your Shopify store to create responsive product
+            galleries with built-in AI image SEO.
+          </p>
+          <div class="changelog-cta__actions">
+            <a
+              href="https://apps.shopify.com/re-gallery"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="changelog-cta__btn-primary"
+            >
+              Install for Free
+            </a>
+            <a href="../#pricing" class="changelog-cta__btn-secondary">
+              View Pricing &amp; Plans
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-mount" data-base="../"></div>
+    <script type="module" src="../js/footer.js"></script>
+    <script type="module" src="../js/changelog.js"></script>
+  </body>
+</html>
