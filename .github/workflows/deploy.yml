@@ -9,10 +9,6 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-  # Allows regallery-shopify to trigger a rebuild when CHANGELOG.md changes
-  repository_dispatch:
-    types: [shopify-changelog-updated]
-
 # Sets the GITHUB_TOKEN permissions to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -38,20 +34,6 @@ jobs:
           cache: "npm"
       - name: Install dependencies
         run: npm ci
-      - name: Sync Shopify changelog
-        env:
-          SHOPIFY_REPO_TOKEN: ${{ secrets.SHOPIFY_REPO_TOKEN }}
-        run: |
-          if [ -n "$SHOPIFY_REPO_TOKEN" ]; then
-            curl -fsSL \
-              -H "Authorization: Bearer $SHOPIFY_REPO_TOKEN" \
-              -H "Accept: application/vnd.github.raw+json" \
-              "https://api.github.com/repos/hakhakobian/regallery-shopify/contents/CHANGELOG.md?ref=main" \
-              -o /tmp/shopify-CHANGELOG.md
-            node scripts/sync-shopify-changelog.mjs /tmp/shopify-CHANGELOG.md
-          else
-            echo "SHOPIFY_REPO_TOKEN not set; using committed shop-app/data/changelog.js"
-          fi
       - name: Build
         run: npm run build
       - name: Setup Pages

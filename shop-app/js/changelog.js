@@ -1,5 +1,8 @@
 import { changelogData } from "../data/changelog.js";
 
+const LIVE_CHANGELOG_URL =
+  "https://regallery.team/core/wp-json/reacgcore/v3/shopify/changelog";
+
 const TAG_LABELS = {
   added: "Added",
   improved: "Improved",
@@ -36,13 +39,19 @@ function initChangelog() {
 
   if (!contentEl) return;
 
-  const latestRelease = changelogData[0];
-  if (latestEl && latestRelease) {
-    latestEl.innerHTML = `Latest: <strong>v${escapeHtml(latestRelease.version)}</strong> (${escapeHtml(latestRelease.date)})`;
+  let releases = changelogData;
+
+  function updateMeta() {
+    const latestRelease = releases[0];
+    if (latestEl && latestRelease) {
+      latestEl.innerHTML = `Latest: <strong>v${escapeHtml(latestRelease.version)}</strong> (${escapeHtml(latestRelease.date)})`;
+    }
+    if (totalEl) {
+      totalEl.innerHTML = `Total Releases: <strong>${releases.length}</strong>`;
+    }
   }
-  if (totalEl) {
-    totalEl.innerHTML = `Total Releases: <strong>${changelogData.length}</strong>`;
-  }
+
+  updateMeta();
 
   let searchQuery = "";
   let selectedType = "all";
@@ -60,7 +69,7 @@ function initChangelog() {
   function getFilteredReleases() {
     const query = searchQuery.trim().toLowerCase();
 
-    return changelogData
+    return releases
       .map((release) => {
         const matchesVersion = Boolean(
           query &&
@@ -224,6 +233,19 @@ function initChangelog() {
   });
 
   render();
+
+  fetch(LIVE_CHANGELOG_URL)
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data && Array.isArray(data.releases) && data.releases.length > 0) {
+        releases = data.releases;
+        updateMeta();
+        render();
+      }
+    })
+    .catch(() => {
+      // Keep bundled changelogData fallback on network/offline errors.
+    });
 
   if (window.location.hash) {
     const targetId = window.location.hash.slice(1);
