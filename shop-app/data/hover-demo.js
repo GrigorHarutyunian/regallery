@@ -12,6 +12,14 @@ export const hoverDemo = {
     ./assets/hover/hover-1280x735.webp 1280w
   `.replace(/\s+/g, " ").trim(),
   imgSizes: "(max-width: 768px) 100vw, 50vw",
+  secondaryImg: "./assets/hover/hover-night-1280x735.webp",
+  secondaryImgSrcSet: `
+    ./assets/hover/hover-night-480x276.webp 480w,
+    ./assets/hover/hover-night-640x368.webp 640w,
+    ./assets/hover/hover-night-768x441.webp 768w,
+    ./assets/hover/hover-night-1024x588.webp 1024w,
+    ./assets/hover/hover-night-1280x735.webp 1280w
+  `.replace(/\s+/g, " ").trim(),
   alt: "Preview selectable image hover effects in Re Gallery",
   effects: [
     {
@@ -155,6 +163,42 @@ export const hoverDemo = {
       previewTitle: "Gloss Sweep",
       previewText:
         "Add a sleek shine pass across the image with the title shown all the time.",
+      captionDisplay: "always",
+      captionPosition: "bottom",
+    },
+    {
+      value: "image-slide",
+      label: "Image Slide",
+      previewTitle: "Day to Night",
+      previewText:
+        "Slide the primary image out to reveal a second hover image (or play a video cover).",
+      captionDisplay: "always",
+      captionPosition: "bottom",
+    },
+    {
+      value: "image-fade",
+      label: "Image Fade",
+      previewTitle: "Smooth Cross-Fade",
+      previewText:
+        "Cross-fade seamlessly from the resting image to a secondary hover image.",
+      captionDisplay: "always",
+      captionPosition: "bottom",
+    },
+    {
+      value: "image-overlap",
+      label: "Image Overlap",
+      previewTitle: "Layered Reveal",
+      previewText:
+        "Slide the second image smoothly up over the stationary primary image on hover.",
+      captionDisplay: "always",
+      captionPosition: "bottom",
+    },
+    {
+      value: "image-flip",
+      label: "Image Flip",
+      previewTitle: "3D Card Flip",
+      previewText:
+        "Flip the card in 3D space to reveal the secondary image on the back face.",
       captionDisplay: "always",
       captionPosition: "bottom",
     },

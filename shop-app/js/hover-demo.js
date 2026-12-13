@@ -1,5 +1,31 @@
 import { hoverDemo } from "../data/hover-demo.js";
 
+const IMAGE_SWAP_EFFECTS = [
+  "image-slide",
+  "image-fade",
+  "image-overlap",
+  "image-flip",
+];
+
+function renderSecondaryImage(effectValue) {
+  if (!IMAGE_SWAP_EFFECTS.includes(effectValue) || !hoverDemo.secondaryImg) {
+    return "";
+  }
+  return `
+    <img
+      class="hover-effects-gallery__secondary-image"
+      src="${hoverDemo.secondaryImg}"
+      srcset="${hoverDemo.secondaryImgSrcSet}"
+      sizes="${hoverDemo.imgSizes}"
+      alt="${hoverDemo.alt} hover preview"
+      loading="lazy"
+      decoding="async"
+      width="1280"
+      height="735"
+    />
+  `;
+}
+
 function captionClassName(effect) {
   const display = effect.captionDisplay || "always";
   const position = effect.captionPosition || "bottom";
@@ -91,6 +117,7 @@ function renderHover() {
               data-hover-wrapper
             >
               <img
+                class="hover-effects-gallery__primary-image"
                 src="${hoverDemo.img}"
                 srcset="${hoverDemo.imgSrcSet}"
                 sizes="${hoverDemo.imgSizes}"
@@ -99,7 +126,7 @@ function renderHover() {
                 decoding="async"
                 width="1280"
                 height="735"
-              />
+              />${renderSecondaryImage(defaultEffect.value)}
               <div data-hover-caption>${renderCaption(defaultEffect)}</div>
             </div>
             <div class="hover-effects-gallery__meta" aria-live="polite">
@@ -130,6 +157,16 @@ function renderHover() {
       hoverDemo.effects.find((item) => item.value === select.value) ||
       defaultEffect;
     wrapper.className = `hover-effects-gallery__image-wrapper hover-effects-gallery__image-wrapper_${effect.value}`;
+    const existingSecondary = wrapper.querySelector(
+      ".hover-effects-gallery__secondary-image",
+    );
+    if (existingSecondary) {
+      existingSecondary.remove();
+    }
+    const secondaryHtml = renderSecondaryImage(effect.value);
+    if (secondaryHtml) {
+      captionHost.insertAdjacentHTML("beforebegin", secondaryHtml);
+    }
     captionHost.innerHTML = renderCaption(effect);
   });
 }
