@@ -9,7 +9,7 @@ import {
 import { TemplateDTO } from "../types/TemplateDTO";
 import { formatCountByStep } from "../utils/formatCountByStep";
 
-const PLUGIN_VERSION = "1.20.27";
+const PLUGIN_VERSION = "1.20.28";
 export const TEMPLATES_API_URL = `https://regallery.team/core/wp-json/reacgcore/v3/templates?version=${PLUGIN_VERSION}`;
 const CACHE_KEY = "reacg_templates_v3";
 

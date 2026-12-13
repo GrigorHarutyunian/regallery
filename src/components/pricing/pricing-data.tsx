@@ -43,6 +43,7 @@ const pricingData: { [key: number]: PricingDTO } = {
       "WPBakery Page Builder Available",
       "Beaver Builder Module Inclusion",
       "Bricks Builder Element Access",
+      "YouTube & Vimeo Embedding",
       <>
         <strong className="bold__list">
           <TemplatesCount type="free" />
@@ -108,6 +109,7 @@ const pricingData: { [key: number]: PricingDTO } = {
       "Watermarking",
       "White Labeling",
       "Image Converter",
+      "YouTube & Vimeo Embedding",
       "24/7 PRO Support",
     ],
   },
@@ -170,6 +172,7 @@ const pricingData: { [key: number]: PricingDTO } = {
       "Watermarking",
       "White Labeling",
       "Image Converter",
+      "YouTube & Vimeo Embedding",
       "24/7 PRO Support",
       "Advanced Customization",
     ],
@@ -231,6 +234,7 @@ const pricingData: { [key: number]: PricingDTO } = {
       "Watermarking",
       "White Labeling",
       "Image Converter",
+      "YouTube & Vimeo Embedding",
       "24/7 PRO Support",
       "Advanced Customization",
     ],

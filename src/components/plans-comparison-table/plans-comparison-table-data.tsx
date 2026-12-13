@@ -429,6 +429,13 @@ export const plansComparisonGeneralFeatures: IPlansComparisonTableFeatureDTO[] =
       values: [true, true, true, true],
     },
     {
+      id: "general-video-embedding",
+      label: "YouTube & Vimeo Embedding",
+      tooltip:
+        "Embed YouTube and Vimeo videos directly into galleries with automatic metadata",
+      values: [true, true, true, true],
+    },
+    {
       id: "general-mixed-galleries",
       label: "Mixed Galleries",
       values: [false, true, true, true],
