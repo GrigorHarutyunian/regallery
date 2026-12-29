@@ -636,16 +636,22 @@ function renderPricing() {
       const features = plan.features
         .map(
           (f) => `
-                <li class="pricing-card__features__list">${f}</li>`,
+                <li class="pricing-card__features__list"><span>${f}</span></li>`,
         )
         .join("");
 
-      return `
-          <div class="grid-item pricing-card${plan.popular ? " pricing-card__popular" : ""}">
-            ${plan.popular ? `<div class="pricing-card__popular-badge">Most Popular</div>` : ""}
-            <div class="pricing-card__header text-start">
-              <div class="pricing-card__subtitle">${plan.name}</div>
-              <p class="section-text__desc pricing__text">${plan.tagline}</p>
+      const priceHtml = plan.isFree
+        ? `
+              <div class="pricing-card__title">
+                <span>${plan.defaultAmount}</span>
+              </div>
+              <div class="plan-type">
+                ${plan.defaultBillingLabel}
+              </div>
+              <div class="pricing-card__save pricing-card__save--placeholder" data-save-placeholder aria-hidden="true">
+                &nbsp;
+              </div>`
+        : `
               <div class="pricing-card__title">
                 <span class="currency">$</span><span id="${plan.priceId}">${plan.defaultAmount}</span
                 ><span class="pricing-card__period" data-period>${plan.defaultPeriod}</span>
@@ -655,7 +661,23 @@ function renderPricing() {
               </div>
               <div class="pricing-card__save" data-save>
                 ${plan.defaultSave}
-              </div>
+              </div>`;
+
+      const trialHtml = plan.isFree
+        ? `<span class="pricing-card__trial-link pricing-card__trial-link--placeholder" aria-hidden="true">&nbsp;</span>`
+        : `<a
+              ${linkAttrs(pricingData.appUrl, true)}
+              class="pricing-card__trial-link"
+              >${pricingData.trialLabel}</a
+            >`;
+
+      return `
+          <div class="grid-item pricing-card${plan.popular ? " pricing-card__popular" : ""}">
+            ${plan.popular ? `<div class="pricing-card__popular-badge">Most Popular</div>` : ""}
+            <div class="pricing-card__header text-start">
+              <div class="pricing-card__subtitle">${plan.name}</div>
+              <p class="section-text__desc pricing__text">${plan.tagline}</p>
+              ${priceHtml}
             </div>
             <div class="pricing-card__ai-generations">
               <div>
@@ -672,11 +694,7 @@ function renderPricing() {
               class="pricing-card__btn pricing-card__btn--outlined"
               >${plan.ctaLabel}</a
             >
-            <a
-              ${linkAttrs(pricingData.appUrl, true)}
-              class="pricing-card__trial-link"
-              >${pricingData.trialLabel}</a
-            >
+            ${trialHtml}
             <div class="pricing-card__divider"></div>
             <div class="pricing-card__features-wrapper">
               <ul class="pricing-card__features">
@@ -720,7 +738,7 @@ function renderPricing() {
           </span>
         </div>
 
-        <div class="grid grid__3 pricing__cards">
+        <div class="grid grid__4 pricing__cards">
           ${plans}
         </div>
 
@@ -908,6 +926,9 @@ function setToggle(mode) {
     const saveText = data.saves[i];
     el.textContent = saveText;
     el.classList.toggle("is-hidden", !saveText);
+  });
+  document.querySelectorAll("[data-save-placeholder]").forEach((el) => {
+    el.classList.toggle("is-hidden", mode === "monthly");
   });
 }
 

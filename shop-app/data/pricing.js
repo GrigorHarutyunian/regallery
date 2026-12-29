@@ -5,7 +5,7 @@ export const pricingData = {
   description:
     "No tier hides the AI. The only thing that changes across plans is how many sites you run and how many AI generations you use per month.",
   footnote:
-    "Each AI generation = one field written for one image (title, alt text, caption, or description). Allowance resets monthly.",
+    "Each AI generation = one field written for one image (title, alt text, caption, or description).",
   saveNoteAccent: "Save 25%",
   trialLabel: "Start 7-day free trial",
   appUrl: "https://apps.shopify.com/re-gallery",
@@ -32,6 +32,30 @@ export const pricingData = {
     },
   },
   plans: [
+    {
+      name: "Free",
+      tagline: "For getting started",
+      popular: false,
+      isFree: true,
+      defaultAmount: "Free",
+      defaultPeriod: "",
+      defaultBillingLabel: "No credit card required",
+      defaultSave: "",
+      aiGenerations: "Included",
+      ctaLabel: "Start Free",
+      features: [
+        "11 Gallery Layouts",
+        `${templatesCountHtml()} Pre-Designed Templates`,
+        "Template Library",
+        "AI alt text, titles, captions &amp; descriptions",
+        "YouTube &amp; Vimeo Embedding",
+        "Watermarking",
+        "White Labeling",
+        '<strong class="bold__list">1</strong> gallery',
+        '<strong class="bold__list">15</strong> images per gallery',
+        '<strong class="bold__list">1</strong> video per gallery',
+      ],
+    },
     {
       name: "Basic",
       tagline: "For small stores",
